@@ -111,7 +111,7 @@ This allows correct comparison with the original recording and prevents 404s on 
 - Images: `logo-GHI789RST.png`
 - Source maps: `bundle-JKL012MNO.js.map`
 
-**JSONPath Example:** `/html/body[*]/script[*]/@src`, `/html/head[*]/link[*]/@href`
+**HTML Example** (`source="html_attribute"`, not a JSONPath): `selector="script[src]"` with `attribute="src"`, `selector="link[href]"` with `attribute="href"`
 
 #### 3. Content-Addressed Values
 - Content hashes: `"hash": "sha256:abc123..."`
@@ -226,6 +226,12 @@ create_id_mapping(
 
 ### JSONPath Support
 
+Paths are RFC 9535 JSONPath queries, starting at `$`. A wildcard (`[*]` or `.*`) selects every
+child: array elements and object members. A key that is not a plain name goes in brackets
+(`$['order-id']`), and filters select by content (`$.items[?@.kind == 'user'].id`). A path
+in the earlier dot form (`$.order-id`, `items[*].id`) is accepted and saved in RFC 9535 form
+(`$['order-id']`, `$.items[*].id`); only a path no query expresses (`$.items[x]`) is refused.
+
 **Arrays:**
 - `$.posts[*].id` - IDs in all posts
 - `$.users[0].id` - ID in first user only
@@ -250,8 +256,8 @@ create_id_mapping(json_path="$.posts[*].author_id", namespace="author-ids")
 create_id_mapping(json_path="$.comments[*].author_id", namespace="author-ids")
 
 # Asset hashes in same namespace
-create_id_mapping(json_path="/html/body[*]/script[*]/@src", namespace="asset-hashes")
-create_id_mapping(json_path="/html/head[*]/link[*]/@href", namespace="asset-hashes")
+create_id_mapping(source="html_attribute", selector="script[src]", attribute="src", namespace="asset-hashes")
+create_id_mapping(source="html_attribute", selector="link[href]", attribute="href", namespace="asset-hashes")
 ```
 
 **Benefits:**
@@ -376,7 +382,9 @@ create_id_mapping(
 ```python
 create_id_mapping(
   profile_id="prof_...",
-  json_path="/html/body[*]/script[*]/@src",
+  source="html_attribute",
+  selector="script[src]",
+  attribute="src",
   namespace="asset-hashes"
 )
 ```

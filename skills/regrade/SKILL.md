@@ -183,7 +183,7 @@ Arrays pair by position. When a list endpoint returns the same records in a diff
 
 - Elements then pair by key: mappings learn from partners, matched records compare field by field at their **recorded** index (existing filter paths keep matching), order alone is never a delta, and an unpaired record is one `missing_field` / `extra_field` delta.
 - **Key choice:** use a field that is stable across environments (`name`, `slug`, `email`). `["id"]` only pairs records whose ids an earlier response already mapped; when the list is the first time the records appear, their ids are what is being learned.
-- `path` is `$` plus `.field` and `[*]` steps (`$.teams[*].members`); composite keys list several fields; `["@"]` keys an array of scalars by value.
+- `path` is an RFC 9535 JSONPath query run on the recorded body (`$.teams[*].members`; a wildcard `[*]` or `.*` steps through array elements and object members alike; filters such as `$.teams[?@.kind == 'set'].members` work); composite keys list several fields; `["@"]` keys an array of scalars by value.
 - A `schema_difference` delta at the array path means the replay **broke the key differently** from the recording (a duplicated key or an element without one) — a real change in what the API returns; investigate it like any schema delta.
 - Ignore `comparison: unordered_array` on namespaces: it is deprecated and does nothing.
 
