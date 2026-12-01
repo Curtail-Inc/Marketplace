@@ -23,7 +23,7 @@ You are analyzing replay deltas to identify bugs in API implementations. ReGrade
 - `create_transformation_rule` — URL/body/header transformations
 - `remove_rule`, `replace_rule`, `update_profile` — Fix or drop existing rules. `get_profile` shows a Rule Index (kind/namespace/index) for addressing rules. Pass the exact version id from `get_profile` or your last edit; every edit returns the new id to chain further edits. A conflict means the profile changed since you read it — call `get_profile` again.
 - `apply_profile_to_replay` — Apply rules retroactively
-- `batch_update_deltas`, `list_delta_labels` — One-off labeling
+- `batch_update_deltas` — One-off labeling. `query_deltas` counts the matching deltas by label: `exclude_labels: ["noise"]` lists every other label in use
 
 Argument conventions: an argument a tool does not declare is refused, naming the one it most likely meant (`sort_by` → `sort`, `offset` → `cursor`): fix the name and call again. Lists (`list_recordings`, `list_replays`, `list_profiles`) print how many match (`# Replays (50 of 132)`); page with `limit` (at most 200) and pass the `cursor` a page prints to get the next. Sorted tools (the lists, `query_deltas`, `analyze_replay_performance`) take `sort` and `order` (`asc`/`desc`).
 
